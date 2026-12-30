@@ -1,5 +1,14 @@
 
 # LearnLens AI
+##  Live Demo
+
+[Launch LearnLens AI](https://intelligent-recommendation-system-f-lac.vercel.app/)
+
+[Backend API Documentation](https://intelligent-recommendation-system-for-e.onrender.com/docs)
+
+The application is deployed using Vercel and Render and can be accessed without any local installation.
+
+> Note: The free backend hosting may take 50 seconds or more to wake up after inactivity.
 
 > Intelligent Recommendation System for E-Learning Platforms
 
@@ -280,3 +289,21 @@ python -m pytest -v
 B.Tech — Computer Science and Engineering (Artificial Intelligence)
 
 Developed as an internship project demonstrating the practical integration of machine learning, recommendation systems, REST APIs, and modern full-stack web development.
+
+---
+
+## Project Screenshots
+
+![LearnLens AI Screenshot 1](./Screenshot%20%2867%29.png)
+
+![LearnLens AI Screenshot 2](./Screenshot%20%2868%29.png)
+
+![LearnLens AI Screenshot 3](./Screenshot%20%2869%29.png)
+
+![LearnLens AI Screenshot 4](./Screenshot%20%2870%29.png)
+
+![LearnLens AI Screenshot 5](./Screenshot%20%2871%29.png)
+
+![LearnLens AI Screenshot 6](./Screenshot%20%2872%29.png)
+
+![LearnLens AI Screenshot 7](./Screenshot%20%2873%29.png)
