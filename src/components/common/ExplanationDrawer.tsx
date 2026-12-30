@@ -90,7 +90,7 @@ export const ExplanationDrawer: React.FC<ExplanationDrawerProps> = ({
               {course.title}
             </h2>
             <p className="mt-1 text-xs text-slate-400">
-              {course.provider} · Instructor: {course.instructor}
+              {course.provider}{course.instructor ? ` · Instructor: ${course.instructor}` : ''}
             </p>
           </div>
           <button
@@ -134,7 +134,7 @@ export const ExplanationDrawer: React.FC<ExplanationDrawerProps> = ({
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {course.rating.toFixed(1)}
+                  {course.rating?.toFixed(1) ?? 'Not rated'}
                 </span>
               </div>
             </div>
@@ -239,7 +239,7 @@ export const ExplanationDrawer: React.FC<ExplanationDrawerProps> = ({
           {/* Highlights */}
           <section>
             <h3 className="font-display text-sm font-bold text-white">
-              Inside This Sample Course
+              Course Highlights
             </h3>
             <ul className="mt-2.5 space-y-2 text-xs text-slate-300">
               {course.highlights.map((item) => (

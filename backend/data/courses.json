@@ -1,0 +1,1274 @@
+{
+  "isSampleData": false,
+  "datasetLabel": "LearnLens AI Curated Course Catalog",
+  "notice": "Real courses, structured programs and guided learning resources sourced from official provider pages. Catalogue maintained manually, not a live provider feed. Ratings, enrollment counts and instructors are omitted when not maintained. Skills, career mappings, difficulty and roadmap stages are LearnLens editorial classifications; weekly pace is suggested unless marked provider schedule. Published schedules use approximate four-week months for estimated total hours. Prices and credentials may change; confirm on official links.",
+  "sourceCheckedAt": "2026-12-29",
+  "pricingSources": [
+    "https://www.coursera.org/about/terms",
+    "https://info.deeplearning.ai/knowledge-base/whats-the-difference-between-taking-deeplearning-ai-courses-on-learn-deeplearning-ai-vs-coursera",
+    "https://learn.microsoft.com/en-us/training/support/faq",
+    "https://cs50.harvard.edu/python/certificate/"
+  ],
+  "courses": [
+    {
+      "id": "real-google-ml-crash",
+      "title": "Machine Learning Crash Course",
+      "provider": "Google for Developers",
+      "instructor": null,
+      "category": "Machine Learning",
+      "difficulty": "Beginner",
+      "durationHours": 15,
+      "weeklyHours": 4,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Machine Learning",
+        "Python",
+        "Statistics"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "ml-engineer",
+        "data-scientist"
+      ],
+      "summary": "A practical introduction to foundational ML concepts, model evaluation, and working with data.",
+      "highlights": [
+        "Regression and classification concepts",
+        "Data preparation and model evaluation",
+        "Interactive examples and practice"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "violet",
+      "certificateIncluded": null,
+      "courseUrl": "https://developers.google.com/machine-learning/crash-course",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ml-engineer"
+    },
+    {
+      "id": "real-fastai-practical-dl",
+      "title": "Practical Deep Learning for Coders",
+      "provider": "fast.ai",
+      "instructor": null,
+      "category": "AI & Deep Learning",
+      "difficulty": "Intermediate",
+      "durationHours": 35,
+      "weeklyHours": 5,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Deep Learning",
+        "PyTorch",
+        "Python",
+        "Machine Learning"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "ml-engineer",
+        "ai-product-builder"
+      ],
+      "summary": "Apply deep learning to images, text, tabular data and recommendations through practical coding.",
+      "highlights": [
+        "Train neural networks",
+        "Explore computer vision and language tasks",
+        "Apply collaborative filtering"
+      ],
+      "roadmapStage": "applied",
+      "format": "Video + Labs",
+      "accentColor": "fuchsia",
+      "certificateIncluded": null,
+      "courseUrl": "https://course.fast.ai/index.html",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ml-engineer"
+    },
+    {
+      "id": "real-stanford-ml-specialization",
+      "title": "Machine Learning Specialization",
+      "provider": "DeepLearning.AI & Stanford Online (Coursera)",
+      "instructor": null,
+      "category": "Machine Learning",
+      "difficulty": "Beginner",
+      "durationHours": 80,
+      "weeklyHours": 6,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Machine Learning",
+        "Python",
+        "Statistics"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "ml-engineer",
+        "data-scientist"
+      ],
+      "summary": "Learn supervised and unsupervised learning, neural networks and practical model development.",
+      "highlights": [
+        "Regression and classification",
+        "Neural network fundamentals",
+        "Clustering and recommender systems"
+      ],
+      "roadmapStage": "core",
+      "format": "Guided Specialization",
+      "accentColor": "violet",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "courseKind": "specialization",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ml-engineer"
+    },
+    {
+      "id": "real-deeplearning-specialization",
+      "title": "Deep Learning Specialization",
+      "provider": "DeepLearning.AI (Coursera)",
+      "instructor": null,
+      "category": "AI & Deep Learning",
+      "difficulty": "Intermediate",
+      "durationHours": 120,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Deep Learning",
+        "Machine Learning",
+        "Python"
+      ],
+      "prerequisites": [
+        "Python",
+        "Machine Learning"
+      ],
+      "targetGoals": [
+        "ml-engineer",
+        "ai-product-builder"
+      ],
+      "summary": "Study neural networks and techniques for training and improving deep learning models.",
+      "highlights": [
+        "Neural network design",
+        "Optimization and model tuning",
+        "Convolutional and sequence models"
+      ],
+      "roadmapStage": "applied",
+      "format": "Guided Specialization",
+      "accentColor": "fuchsia",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/specializations/deep-learning",
+      "courseKind": "specialization",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ml-engineer"
+    },
+    {
+      "id": "real-inria-sklearn",
+      "title": "Machine learning in Python with scikit-learn",
+      "provider": "Inria Learning Lab",
+      "instructor": null,
+      "category": "Machine Learning",
+      "difficulty": "Intermediate",
+      "durationHours": 35,
+      "weeklyHours": 5,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Machine Learning",
+        "Python",
+        "Pandas",
+        "Statistics"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "ml-engineer",
+        "data-scientist"
+      ],
+      "summary": "Develop predictive models in Python and assess preprocessing, model selection, and performance.",
+      "highlights": [
+        "Scikit-learn predictive pipelines",
+        "Model evaluation",
+        "Interpretation and limitations"
+      ],
+      "roadmapStage": "core",
+      "format": "Interactive Track",
+      "accentColor": "indigo",
+      "certificateIncluded": null,
+      "courseUrl": "https://learninglab.inria.fr/moocs/pythonsckitlearn/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ml-engineer"
+    },
+    {
+      "id": "real-cs50-python",
+      "title": "CS50's Introduction to Programming with Python",
+      "provider": "Harvard University",
+      "instructor": null,
+      "category": "Data & Python",
+      "difficulty": "Beginner",
+      "durationHours": 70,
+      "weeklyHours": 7,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Python"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "data-scientist",
+        "ml-engineer",
+        "ai-product-builder",
+        "fullstack-dev"
+      ],
+      "summary": "Learn Python programming by solving exercises involving control flow, files, testing, and object-oriented code.",
+      "highlights": [
+        "Functions and loops",
+        "Testing and debugging",
+        "File handling and objects"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Project-Based",
+      "accentColor": "cyan",
+      "certificateIncluded": true,
+      "courseUrl": "https://cs50.harvard.edu/python/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Completion certificate or certification assessment available subject to provider requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "data-scientist"
+    },
+    {
+      "id": "real-kaggle-pandas",
+      "title": "Pandas",
+      "provider": "Kaggle Learn",
+      "instructor": null,
+      "category": "Data & Python",
+      "difficulty": "Beginner",
+      "durationHours": 4,
+      "weeklyHours": 2,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Python",
+        "Pandas"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "data-scientist",
+        "ml-engineer"
+      ],
+      "summary": "Practice reading, selecting, grouping and transforming data with Pandas in short coding exercises.",
+      "highlights": [
+        "Read and write datasets",
+        "Index and select data",
+        "Grouping and summary functions"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "cyan",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.kaggle.com/learn/pandas",
+      "courseKind": "course",
+      "durationBasis": "Provider estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Completion certificate or certification assessment available subject to provider requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "data-scientist"
+    },
+    {
+      "id": "real-cs50-sql",
+      "title": "CS50's Introduction to Databases with SQL",
+      "provider": "Harvard University",
+      "instructor": null,
+      "category": "Data & Python",
+      "difficulty": "Beginner",
+      "durationHours": 49,
+      "weeklyHours": 7,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "SQL",
+        "Data Modeling"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "data-scientist",
+        "fullstack-dev",
+        "ml-engineer"
+      ],
+      "summary": "Explore relational database design and querying, from SQLite fundamentals to database performance.",
+      "highlights": [
+        "Query and join tables",
+        "Design relational schemas",
+        "Use indexes and views"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Project-Based",
+      "accentColor": "cyan",
+      "certificateIncluded": null,
+      "courseUrl": "https://cs50.harvard.edu/sql/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "data-scientist"
+    },
+    {
+      "id": "real-google-data-analytics",
+      "title": "Google Data Analytics Professional Certificate",
+      "provider": "Google (Coursera)",
+      "instructor": null,
+      "category": "Data Science",
+      "difficulty": "Beginner",
+      "durationHours": 240,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "SQL",
+        "Python",
+        "Data Visualization",
+        "Statistics"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "data-scientist"
+      ],
+      "summary": "Build foundational data analysis skills using spreadsheets, SQL, visualization tools and Python.",
+      "highlights": [
+        "Data cleaning and analysis",
+        "SQL and spreadsheets",
+        "Data visualization and a portfolio"
+      ],
+      "roadmapStage": "core",
+      "format": "Guided Specialization",
+      "accentColor": "indigo",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/google-data-analytics",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "data-scientist"
+    },
+    {
+      "id": "real-ibm-data-visualization",
+      "title": "Data Visualization with Python: Hands-On Projects",
+      "provider": "IBM (Coursera)",
+      "instructor": null,
+      "category": "Data Science",
+      "difficulty": "Intermediate",
+      "durationHours": 20,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Python",
+        "Pandas",
+        "Data Visualization"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "data-scientist",
+        "ai-product-builder"
+      ],
+      "summary": "Use Python visualization libraries to communicate insights through charts, dashboards and maps.",
+      "highlights": [
+        "Matplotlib and Seaborn",
+        "Advanced chart types",
+        "Geographic visualizations"
+      ],
+      "roadmapStage": "applied",
+      "format": "Project-Based",
+      "accentColor": "indigo",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/learn/python-for-data-visualization/",
+      "courseKind": "course",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "data-scientist"
+    },
+    {
+      "id": "real-helsinki-fullstack",
+      "title": "Full Stack Open",
+      "provider": "University of Helsinki",
+      "instructor": null,
+      "category": "Web Engineering",
+      "difficulty": "Intermediate",
+      "durationHours": 150,
+      "weeklyHours": 8,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "REST APIs",
+        "TypeScript"
+      ],
+      "prerequisites": [
+        "JavaScript"
+      ],
+      "targetGoals": [
+        "fullstack-dev",
+        "ai-product-builder"
+      ],
+      "summary": "Create full-stack JavaScript applications using React, Node.js and modern API and database tools.",
+      "highlights": [
+        "React single-page applications",
+        "Node.js REST services",
+        "Testing and application configuration"
+      ],
+      "roadmapStage": "core",
+      "format": "Project-Based",
+      "accentColor": "indigo",
+      "certificateIncluded": true,
+      "courseUrl": "https://fullstackopen.com/en/about/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Completion certificate or certification assessment available subject to provider requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "fullstack-dev"
+    },
+    {
+      "id": "real-fcc-frontend-libraries",
+      "title": "Front-End Development Libraries Curriculum",
+      "provider": "freeCodeCamp",
+      "instructor": null,
+      "category": "Web Engineering",
+      "difficulty": "Intermediate",
+      "durationHours": 100,
+      "weeklyHours": 5,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "React",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "prerequisites": [
+        "JavaScript"
+      ],
+      "targetGoals": [
+        "fullstack-dev",
+        "ai-product-builder"
+      ],
+      "summary": "Practice building interfaces with front-end libraries and frameworks through lessons and exercises.",
+      "highlights": [
+        "React components and hooks",
+        "TypeScript concepts",
+        "Front-end practice and assessment"
+      ],
+      "roadmapStage": "core",
+      "format": "Interactive Track",
+      "accentColor": "fuchsia",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.freecodecamp.org/learn/front-end-development-libraries-v9",
+      "courseKind": "curriculum",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Completion certificate or certification assessment available subject to provider requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "fullstack-dev"
+    },
+    {
+      "id": "real-cs50-web",
+      "title": "CS50's Web Programming with Python and JavaScript",
+      "provider": "Harvard University",
+      "instructor": null,
+      "category": "Web Engineering",
+      "difficulty": "Intermediate",
+      "durationHours": 90,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "REST APIs"
+      ],
+      "prerequisites": [
+        "Python"
+      ],
+      "targetGoals": [
+        "fullstack-dev"
+      ],
+      "summary": "Build interactive web applications with database design, APIs, Django and JavaScript.",
+      "highlights": [
+        "Web projects with Django",
+        "Database-backed applications",
+        "Security and scalability concepts"
+      ],
+      "roadmapStage": "applied",
+      "format": "Project-Based",
+      "accentColor": "violet",
+      "certificateIncluded": null,
+      "courseUrl": "https://cs50.harvard.edu/web/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "fullstack-dev"
+    },
+    {
+      "id": "real-meta-frontend",
+      "title": "Meta Front-End Developer Professional Certificate",
+      "provider": "Meta (Coursera)",
+      "instructor": null,
+      "category": "Web Engineering",
+      "difficulty": "Beginner",
+      "durationHours": 168,
+      "weeklyHours": 6,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Product Thinking"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "fullstack-dev",
+        "ai-product-builder"
+      ],
+      "summary": "Develop responsive user interfaces and build a portfolio using web fundamentals and React.",
+      "highlights": [
+        "HTML, CSS and JavaScript",
+        "React interface development",
+        "Front-end capstone"
+      ],
+      "roadmapStage": "core",
+      "format": "Guided Specialization",
+      "accentColor": "indigo",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "fullstack-dev"
+    },
+    {
+      "id": "real-meta-backend",
+      "title": "Meta Back-End Developer Professional Certificate",
+      "provider": "Meta (Coursera)",
+      "instructor": null,
+      "category": "Web Engineering",
+      "difficulty": "Beginner",
+      "durationHours": 192,
+      "weeklyHours": 6,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Python",
+        "SQL",
+        "REST APIs",
+        "Linux"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "fullstack-dev",
+        "cloud-devops"
+      ],
+      "summary": "Develop backend applications, work with databases and APIs, and prepare a software portfolio.",
+      "highlights": [
+        "Python and Linux fundamentals",
+        "SQL and backend APIs",
+        "Version control and deployment"
+      ],
+      "roadmapStage": "applied",
+      "format": "Guided Specialization",
+      "accentColor": "violet",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/meta-back-end-developer",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "fullstack-dev"
+    },
+    {
+      "id": "real-lf-linux",
+      "title": "Introduction to Linux (LFS101)",
+      "provider": "Linux Foundation",
+      "instructor": null,
+      "category": "Cloud & DevOps",
+      "difficulty": "Beginner",
+      "durationHours": 40,
+      "weeklyHours": 5,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Linux",
+        "Networking"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cloud-devops",
+        "cybersecurity-analyst"
+      ],
+      "summary": "Learn Linux essentials, including operating system navigation, configuration and command-line use.",
+      "highlights": [
+        "Linux distributions",
+        "Shell commands",
+        "System configuration"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "emerald",
+      "certificateIncluded": null,
+      "courseUrl": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cloud-devops"
+    },
+    {
+      "id": "real-ms-docker",
+      "title": "Build a containerized web application with Docker",
+      "provider": "Microsoft Learn",
+      "instructor": null,
+      "category": "Cloud & DevOps",
+      "difficulty": "Beginner",
+      "durationHours": 0.95,
+      "weeklyHours": 1,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Docker",
+        "REST APIs"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cloud-devops",
+        "fullstack-dev"
+      ],
+      "summary": "Package a web application with a Dockerfile and explore container deployment.",
+      "highlights": [
+        "Create Dockerfiles",
+        "Configure container startup",
+        "Build and run images"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "cyan",
+      "certificateIncluded": null,
+      "courseUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-containers/",
+      "courseKind": "module",
+      "durationBasis": "Provider estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cloud-devops"
+    },
+    {
+      "id": "real-kubernetes-basics",
+      "title": "Learn Kubernetes Basics",
+      "provider": "Kubernetes",
+      "instructor": null,
+      "category": "Cloud & DevOps",
+      "difficulty": "Intermediate",
+      "durationHours": 6,
+      "weeklyHours": 3,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Kubernetes",
+        "Docker",
+        "Linux"
+      ],
+      "prerequisites": [
+        "Docker"
+      ],
+      "targetGoals": [
+        "cloud-devops",
+        "ml-engineer"
+      ],
+      "summary": "Follow guided tutorials on deploying, scaling and managing containerized applications with Kubernetes.",
+      "highlights": [
+        "Deploy an application",
+        "Scale deployments",
+        "Update running workloads"
+      ],
+      "roadmapStage": "core",
+      "format": "Interactive Track",
+      "accentColor": "cyan",
+      "certificateIncluded": null,
+      "courseUrl": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "courseKind": "tutorial",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cloud-devops"
+    },
+    {
+      "id": "real-aws-cloud-technical",
+      "title": "AWS Cloud Technical Essentials",
+      "provider": "Amazon Web Services (Coursera)",
+      "instructor": null,
+      "category": "Cloud & DevOps",
+      "difficulty": "Beginner",
+      "durationHours": 20,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Cloud (AWS)",
+        "Networking",
+        "Security Fundamentals"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cloud-devops",
+        "cybersecurity-analyst"
+      ],
+      "summary": "Explore core AWS compute, storage, databases, networking and identity management services.",
+      "highlights": [
+        "AWS compute services",
+        "Storage and databases",
+        "Identity and access management"
+      ],
+      "roadmapStage": "core",
+      "format": "Video + Labs",
+      "accentColor": "amber",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/learn/aws-cloud-technical-essentials",
+      "courseKind": "course",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cloud-devops"
+    },
+    {
+      "id": "real-ibm-devops",
+      "title": "IBM DevOps and Software Engineering Professional Certificate",
+      "provider": "IBM (Coursera)",
+      "instructor": null,
+      "category": "Cloud & DevOps",
+      "difficulty": "Beginner",
+      "durationHours": 240,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "REST APIs"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cloud-devops",
+        "fullstack-dev",
+        "ml-engineer"
+      ],
+      "summary": "Study DevOps workflows, software delivery, cloud-native services and application development.",
+      "highlights": [
+        "CI/CD workflows",
+        "Containerized microservices",
+        "Python application development"
+      ],
+      "roadmapStage": "applied",
+      "format": "Guided Specialization",
+      "accentColor": "violet",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/devops-and-software-engineering",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cloud-devops"
+    },
+    {
+      "id": "real-ms-prompt",
+      "title": "Create effective prompts for generative AI training tools",
+      "provider": "Microsoft Learn",
+      "instructor": null,
+      "category": "Generative AI",
+      "difficulty": "Beginner",
+      "durationHours": 1.5,
+      "weeklyHours": 1.5,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Prompt Engineering",
+        "Product Thinking"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "ai-product-builder"
+      ],
+      "summary": "Practice developing clear instructions and context for useful generative AI prompts.",
+      "highlights": [
+        "Prompt structure",
+        "Effective instructions and context",
+        "Evaluate prompt output"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "fuchsia",
+      "certificateIncluded": null,
+      "courseUrl": "https://learn.microsoft.com/en-us/training/modules/create-prompts-for-generative-ai-training-tools/",
+      "courseKind": "module",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ai-product-builder"
+    },
+    {
+      "id": "real-ms-foundry-rag",
+      "title": "Build knowledge-enhanced AI agents with Foundry IQ",
+      "provider": "Microsoft Learn",
+      "instructor": null,
+      "category": "Generative AI",
+      "difficulty": "Intermediate",
+      "durationHours": 1.2,
+      "weeklyHours": 1.2,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "LLMs & RAG",
+        "Prompt Engineering",
+        "Machine Learning"
+      ],
+      "prerequisites": [
+        "Machine Learning"
+      ],
+      "targetGoals": [
+        "ai-product-builder",
+        "ml-engineer"
+      ],
+      "summary": "Explore connecting AI agents to external knowledge and improving retrieval and cited responses.",
+      "highlights": [
+        "Retrieval-augmented generation",
+        "Data source configuration",
+        "Retrieval evaluation and monitoring"
+      ],
+      "roadmapStage": "applied",
+      "format": "Interactive Track",
+      "accentColor": "fuchsia",
+      "certificateIncluded": null,
+      "courseUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-foundry-iq/",
+      "courseKind": "module",
+      "durationBasis": "Provider estimate (rounded)",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ai-product-builder"
+    },
+    {
+      "id": "real-ms-genai-beginners",
+      "title": "Generative AI for Beginners",
+      "provider": "Microsoft Cloud Advocates",
+      "instructor": null,
+      "category": "Generative AI",
+      "difficulty": "Beginner",
+      "durationHours": 42,
+      "weeklyHours": 6,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Python",
+        "TypeScript",
+        "LLMs & RAG",
+        "Prompt Engineering"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "ai-product-builder",
+        "ml-engineer"
+      ],
+      "summary": "Work through concept lessons and coding examples for developing generative AI applications.",
+      "highlights": [
+        "Generative AI foundations",
+        "Python and TypeScript examples",
+        "Responsible AI and application building"
+      ],
+      "roadmapStage": "core",
+      "format": "Project-Based",
+      "accentColor": "violet",
+      "certificateIncluded": null,
+      "courseUrl": "https://microsoft.github.io/generative-ai-for-beginners/",
+      "courseKind": "course",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ai-product-builder"
+    },
+    {
+      "id": "real-aws-genai-llms",
+      "title": "Generative AI with Large Language Models",
+      "provider": "DeepLearning.AI & AWS (Coursera)",
+      "instructor": null,
+      "category": "Generative AI",
+      "difficulty": "Intermediate",
+      "durationHours": 20,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "LLMs & RAG",
+        "Deep Learning",
+        "Machine Learning",
+        "Python"
+      ],
+      "prerequisites": [
+        "Python",
+        "Machine Learning"
+      ],
+      "targetGoals": [
+        "ai-product-builder",
+        "ml-engineer"
+      ],
+      "summary": "Study the lifecycle and underlying techniques for building and adapting applications using large language models.",
+      "highlights": [
+        "LLM architecture and lifecycle",
+        "Model fine-tuning concepts",
+        "Responsible deployment considerations"
+      ],
+      "roadmapStage": "applied",
+      "format": "Video + Labs",
+      "accentColor": "fuchsia",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/learn/generative-ai-with-llms",
+      "courseKind": "course",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ai-product-builder"
+    },
+    {
+      "id": "real-ibm-ai-product",
+      "title": "IBM AI Product Manager Professional Certificate",
+      "provider": "IBM (Coursera)",
+      "instructor": null,
+      "category": "AI Product Management",
+      "difficulty": "Beginner",
+      "durationHours": 96,
+      "weeklyHours": 8,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Product Thinking",
+        "Prompt Engineering"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "ai-product-builder"
+      ],
+      "summary": "Explore product management practices and generative AI applications for product development.",
+      "highlights": [
+        "Product planning and stakeholder needs",
+        "AI product management tools",
+        "Generative AI concepts"
+      ],
+      "roadmapStage": "capstone",
+      "format": "Guided Specialization",
+      "accentColor": "amber",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/ibm-ai-product-manager",
+      "courseKind": "professional certificate",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "ai-product-builder"
+    },
+    {
+      "id": "real-cisco-cyber-intro",
+      "title": "Introduction to Cybersecurity",
+      "provider": "Cisco Networking Academy",
+      "instructor": null,
+      "category": "Cloud & Security",
+      "difficulty": "Beginner",
+      "durationHours": 6,
+      "weeklyHours": 3,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Security Fundamentals",
+        "Networking"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cybersecurity-analyst"
+      ],
+      "summary": "Learn basic cybersecurity concepts, protection of information and common digital threats.",
+      "highlights": [
+        "Privacy and data protection",
+        "Threat detection basics",
+        "Network security concepts"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "emerald",
+      "certificateIncluded": null,
+      "courseUrl": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+      "courseKind": "course",
+      "durationBasis": "Provider estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cybersecurity-analyst"
+    },
+    {
+      "id": "real-cisco-networking",
+      "title": "Networking Basics",
+      "provider": "Cisco Networking Academy",
+      "instructor": null,
+      "category": "Cloud & Security",
+      "difficulty": "Beginner",
+      "durationHours": 22,
+      "weeklyHours": 4,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Networking"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cybersecurity-analyst",
+        "cloud-devops"
+      ],
+      "summary": "Understand network components, protocols and how devices communicate in basic network configurations.",
+      "highlights": [
+        "Network devices and media",
+        "IP addressing and protocols",
+        "Basic connectivity exercises"
+      ],
+      "roadmapStage": "foundation",
+      "format": "Interactive Track",
+      "accentColor": "emerald",
+      "certificateIncluded": null,
+      "courseUrl": "https://www.netacad.com/courses/networking-basics/how-routers-work?courseLang=en-US",
+      "courseKind": "course",
+      "durationBasis": "Provider estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cybersecurity-analyst"
+    },
+    {
+      "id": "real-portswigger-wsa",
+      "title": "Web Security Academy",
+      "provider": "PortSwigger",
+      "instructor": null,
+      "category": "Cloud & Security",
+      "difficulty": "Intermediate",
+      "durationHours": 60,
+      "weeklyHours": 6,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Free",
+      "skills": [
+        "Security Fundamentals",
+        "REST APIs",
+        "Threat Modeling"
+      ],
+      "prerequisites": [
+        "Networking"
+      ],
+      "targetGoals": [
+        "cybersecurity-analyst",
+        "fullstack-dev"
+      ],
+      "summary": "Learn about web application security in a controlled educational environment with interactive labs.",
+      "highlights": [
+        "Web security concepts",
+        "Safe practice labs",
+        "Identifying and preventing vulnerabilities"
+      ],
+      "roadmapStage": "applied",
+      "format": "Interactive Track",
+      "accentColor": "emerald",
+      "certificateIncluded": null,
+      "courseUrl": "https://portswigger.net/web-security",
+      "courseKind": "learning platform",
+      "durationBasis": "LearnLens estimate",
+      "weeklyHoursBasis": "LearnLens suggested pace",
+      "priceNote": "Learning materials are freely accessible; optional certificates, exams, cloud services or related resources may cost extra.",
+      "certificateNote": "Certificate availability not confirmed; see official provider.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cybersecurity-analyst"
+    },
+    {
+      "id": "real-google-cybersecurity",
+      "title": "Google Cybersecurity Professional Certificate",
+      "provider": "Google (Coursera)",
+      "instructor": null,
+      "category": "Cloud & Security",
+      "difficulty": "Beginner",
+      "durationHours": 168,
+      "weeklyHours": 7,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Security Fundamentals",
+        "Networking",
+        "Linux",
+        "Python",
+        "SQL"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cybersecurity-analyst"
+      ],
+      "summary": "Study foundations for security analysis, network defense, Linux and security monitoring tools.",
+      "highlights": [
+        "Security principles and risk",
+        "Linux and SQL",
+        "Python and security monitoring"
+      ],
+      "roadmapStage": "core",
+      "format": "Guided Specialization",
+      "accentColor": "emerald",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cybersecurity-analyst"
+    },
+    {
+      "id": "real-ibm-cybersecurity",
+      "title": "IBM Cybersecurity Analyst Professional Certificate",
+      "provider": "IBM (Coursera)",
+      "instructor": null,
+      "category": "Cloud & Security",
+      "difficulty": "Beginner",
+      "durationHours": 160,
+      "weeklyHours": 10,
+      "rating": null,
+      "learnersCount": null,
+      "priceLabel": "Paid",
+      "skills": [
+        "Security Fundamentals",
+        "Networking",
+        "Linux",
+        "SQL"
+      ],
+      "prerequisites": [],
+      "targetGoals": [
+        "cybersecurity-analyst"
+      ],
+      "summary": "Build foundational cybersecurity analyst skills covering systems, network security and security operations.",
+      "highlights": [
+        "Security operations fundamentals",
+        "Operating system and database security",
+        "Security analyst practice"
+      ],
+      "roadmapStage": "core",
+      "format": "Guided Specialization",
+      "accentColor": "emerald",
+      "certificateIncluded": true,
+      "courseUrl": "https://www.coursera.org/professional-certificates/ibm-cybersecurity-analyst",
+      "courseKind": "professional certificate",
+      "durationBasis": "Provider schedule estimate",
+      "weeklyHoursBasis": "Provider schedule",
+      "priceNote": "Paid full or credential access; free previews, trials or financial aid may be available. Check current terms on the official course page.",
+      "certificateNote": "Credential available after meeting platform completion and payment requirements.",
+      "sourceCheckedAt": "2026-12-29",
+      "primaryCareerGoal": "cybersecurity-analyst"
+    }
+  ]
+}

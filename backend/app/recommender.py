@@ -253,7 +253,7 @@ class CourseRecommender:
                     "course": course,
                     "match_score": match_score,
                     "raw_cos": raw_cos,
-                    "rating": course.rating,
+                    "rating": course.rating if course.rating is not None else -1.0,
                     "level_delta": level_delta,
                     "explanation": RecommendationExplanation(
                         headline=headline,

@@ -106,7 +106,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     const sorted = [...list];
     switch (filters.sortBy) {
       case 'rating':
-        sorted.sort((a, b) => b.rating - a.rating || b.matchScore - a.matchScore);
+        sorted.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || b.matchScore - a.matchScore);;
         break;
       case 'duration_asc':
         sorted.sort((a, b) => a.durationHours - b.durationHours);
@@ -116,7 +116,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         break;
       case 'match':
       default:
-        sorted.sort((a, b) => b.matchScore - a.matchScore || b.rating - a.rating);
+        sorted.sort((a, b) => b.matchScore - a.matchScore || (b.rating ?? -1) - (a.rating ?? -1));
         break;
     }
     return sorted;

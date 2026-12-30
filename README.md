@@ -1,156 +1,282 @@
+
 # LearnLens AI
 
-> **Intelligent Recommendation System for E-Learning Platforms**
+> Intelligent Recommendation System for E-Learning Platforms
 
-LearnLens AI helps learners cut through overwhelming course catalogs by turning their **career goal**, **current skills**, **difficulty level**, and **daily study time** into ranked course recommendations, transparent match explanations, and a paced 4-phase learning roadmap.
+LearnLens AI is an intelligent, content-based course recommendation system that helps learners discover relevant online courses based on their career goals, existing skills, preferred difficulty level, and daily study time.
 
-> [!NOTE]
-> **Sample Data Notice:** All course records are clearly labeled prototype/mock data stored in a single reusable catalog file at [`backend/data/sample_courses.json`](./backend/data/sample_courses.json) (`"isSampleData": true`, `Sample Prototype Catalog v1.0 (Mock Data)`). Every provider name is tagged `(Sample)`. Authentication and a persistent database are intentionally out of scope for this stage.
-
----
+The application combines machine learning techniques with an interactive web interface to deliver personalized recommendations, transparent match explanations, and adaptive learning roadmaps.
 
 ## Key Features
 
-- **Landing Overview** — Hero section, live top-match preview powered by `POST /recommend`, value pillars, and workflow summary.
-- **4-Step Student Onboarding** — Select a career goal (6 tracks), toggle or add custom skills, pick a difficulty level (`Beginner`, `Intermediate`, `Advanced`), and set daily study time (`30`, `60`, `90`, or `120 min/day`).
-- **Recommendation Dashboard** — Live ranked course cards with circular match-score rings, KPI readiness metrics, search, difficulty/category/price/minimum-match filters, sorting, and an interactive **Match Breakdown** drawer showing the exact ranking factors.
-- **Adaptive Learning Roadmap** — Organizes live backend recommendations into 4 phases (*Foundation → Core → Applied → Capstone*) sized to your daily study commitment.
-- **Saved Courses Library** — Local browser-persisted bookmarks with status tracking (`Want to Start`, `In Progress`, `Completed`), remaining study-day estimates, and snapshot fallback if the backend is temporarily offline.
-- **Resilient API States** — Dedicated loading skeletons, empty states, and connection-error states with retry guidance (no hardcoded fallback match scores).
+- Personalized course recommendations using TF-IDF and Cosine Similarity.
+- A curated catalogue of 30 genuine courses and learning resources from recognized providers.
+- Six career-oriented learning tracks.
+- Explainable course match scores and skill-gap analysis.
+- Official course links for direct access to learning platforms.
+- Search, category, difficulty, pricing, and match-score filters.
+- Four-phase adaptive learning roadmaps.
+- Course bookmarks and learning-progress tracking.
+- Browser-persisted learner preferences.
+- Graceful loading and API connection-error handling.
 
----
+## Course Catalogue
 
-## Architecture
+The application uses a curated catalogue stored in `backend/data/courses.json`.
+
+| Category | Count |
+|---|---:|
+| Total learning resources | 30 |
+| Free | 18 |
+| Paid | 12 |
+| Career tracks | 6 |
+
+The catalogue includes courses, professional certificates, specializations, and guided learning resources from providers such as:
+
+- Google
+- Harvard University
+- Stanford Online
+- DeepLearning.AI
+- IBM
+- Microsoft
+- Cisco Networking Academy
+- University of Helsinki
+- Kaggle
+- Linux Foundation
+- Amazon Web Services
+
+Course records reference official provider pages. The catalogue is manually maintained rather than synchronized through a live provider API.
+
+Unavailable ratings and learner counts are not fabricated. Some study durations are estimates, and pricing and certificate availability may change. Learners should confirm current details on official course pages.
+
+## Career Tracks
+
+1. Machine Learning Engineer
+2. Data Scientist
+3. Full-Stack Developer
+4. Cloud & DevOps Engineer
+5. AI Product Builder
+6. Cybersecurity Analyst
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Machine Learning | Scikit-learn, TF-IDF, Cosine Similarity |
+| Data Processing | Pandas, NumPy |
+| Data Storage | JSON course catalogue, browser local storage |
+| Validation | Pydantic |
+| Testing | Pytest, ESLint, TypeScript |
+
+## Machine Learning Approach
+
+LearnLens AI uses content-based filtering to recommend courses.
+
+The recommendation engine converts course descriptions, titles, skills, categories, and career goals into numerical feature vectors using TF-IDF.
+
+Cosine Similarity compares the learner profile with each course vector.
+
+The final recommendation score combines three factors:
+
+| Ranking Factor | Weight |
+|---|---:|
+| TF-IDF and Cosine Similarity | 58% |
+| Difficulty Alignment | 22% |
+| Study-Time Compatibility | 20% |
+
+The resulting match score represents a relative recommendation score, not a guaranteed learning outcome or statistical probability.
+
+Each recommendation also provides:
+
+- Matched skills
+- Skill gaps
+- Difficulty compatibility
+- Estimated completion time
+- Ranking position
+- Detailed recommendation explanation
+
+## System Architecture
 
 ```text
-React + TypeScript + Vite + Tailwind CSS (src/)
-   │
-   │  POST /recommend  { career_goal, skills, difficulty, daily_study_minutes }
-   ▼
-Python FastAPI Backend (backend/app/main.py)
-   ├── catalog.py       ──► Loads backend/data/sample_courses.json into pandas DataFrame
-   ├── recommender.py   ──► scikit-learn TfidfVectorizer + cosine_similarity
-   │                        + difficulty match + daily study-time compatibility
-   └── schemas.py       ──► Pydantic v2 request/response contracts
+Learner Profile
+      |
+      v
+React + TypeScript Frontend
+      |
+      v
+FastAPI REST API
+      |
+      v
+Curated JSON Course Catalogue
+      |
+      v
+Pandas + Scikit-learn
+      |
+      v
+TF-IDF + Cosine Similarity
+      |
+      v
+Weighted Ranking Engine
+      |
+      v
+Personalized Recommendations
+      |
+      v
+Learning Roadmap and Saved Courses
 ```
 
-### Recommendation Scoring Factors (`backend/app/recommender.py`)
+## API Endpoints
 
-Each course is scored transparently using three live factors (no hardcoded per-course scores):
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Backend health and catalogue status |
+| GET | /courses | Returns the curated course catalogue |
+| POST | /recommend | Generates personalized recommendations |
+| GET | /docs | Interactive Swagger API documentation |
 
-| Factor | Weight | How It Is Computed |
-| :--- | :---: | :--- |
-| **TF-IDF Cosine Similarity** | `58%` | `TfidfVectorizer` (`ngram_range=(1, 2)`, `sublinear_tf=True`) + `cosine_similarity` between the learner's goal/skills query and weighted course text |
-| **Difficulty Alignment** | `22%` | Exact match (`100`), +1 stretch (`78`), −1 refresher (`72`), ±2 gap (`44`) |
-| **Daily Study Pace Fit** | `20%` | Course `weeklyHours` vs. learner's weekly capacity (`daily_study_minutes × 7 / 60`) |
-
-Each recommendation returns `matchScore`, `rank`, `matchTier`, raw `cosineSimilarity`, `estimatedDaysAtPace`, matched/gap skills, and human-readable reasons derived directly from those values.
-
-### API Endpoints
-
-| Method | Path | Description |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Readiness check returning service status and sample catalog count |
-| `GET` | `/courses` | Returns the reusable sample catalog with metadata and notice |
-| `POST` | `/recommend` | Accepts `career_goal`, `skills`, `difficulty`, `daily_study_minutes` (optional `top_k`) and returns ranked recommendations + explanations |
-
-### Repository Layout
+## Project Structure
 
 ```text
-.
-├── .env.example                    # Frontend API URL template (http://127.0.0.1:8000)
-├── .gitignore                      # Excludes .env, node_modules, dist, venvs, caches
+LearnLens AI/
 ├── backend/
-│   ├── requirements.txt            # FastAPI, uvicorn, pandas, scikit-learn, pytest
-│   ├── data/
-│   │   └── sample_courses.json     # Reusable clearly labeled sample course catalog
 │   ├── app/
-│   │   ├── main.py                 # FastAPI routes & local-dev CORS middleware
-│   │   ├── catalog.py              # Sample JSON -> pandas DataFrame loader
-│   │   ├── recommender.py          # TF-IDF + cosine similarity ranking pipeline
-│   │   └── schemas.py              # Pydantic request/response models
-│   └── tests/
-│       └── test_recommend.py       # 18 pytest tests (profiles, factors, validation, CORS)
-└── src/
-    ├── types/learning.ts           # TypeScript contracts aligned with Pydantic schemas
-    ├── data/sampleData.ts          # Static UI option lists (career goals, skills, pacing)
-    ├── services/apiClient.ts       # Live FastAPI fetch client with timeout & error typing
-    ├── utils/roadmapBuilder.ts     # Sequences live recommendations into 4 roadmap phases
-    ├── components/                 # Reusable layout, cards, score ring, drawer, error state
-    └── pages/                      # Landing, Onboarding, Dashboard, Roadmap, Saved Courses
+│   │   ├── main.py
+│   │   ├── catalog.py
+│   │   ├── recommender.py
+│   │   └── schemas.py
+│   ├── data/
+│   │   └── courses.json
+│   ├── tests/
+│   │   └── test_recommend.py
+│   └── requirements.txt
+├── src/
+│   ├── components/
+│   ├── data/
+│   ├── pages/
+│   ├── services/
+│   ├── types/
+│   ├── utils/
+│   └── App.tsx
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
----
+## Installation and Setup
 
-## How to Start Both Servers on Windows (PowerShell)
+### Prerequisites
 
-Open **two** separate PowerShell terminals:
+- Python
+- Node.js and npm
+- Git
+- A modern web browser
 
-### Terminal 1 — Start the Python FastAPI Backend
+Clone the repository:
+
+```bash
+git clone https://github.com/vanditaawasthi/Intelligent-Recommendation-System-for-E-Learning-Platforms.git
+cd Intelligent-Recommendation-System-for-E-Learning-Platforms
+```
+
+### Terminal 1 — Start the Backend
+
+From the project root:
 
 ```powershell
-cd "c:\Users\Dell\Intelligent Recommendation System for E-Learning Platforms\backend"
+cd backend
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-- Health check: `http://127.0.0.1:8000/health`
-- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
+Backend health check:
 
-*(Using `python -m uvicorn` works reliably even when Python's `Scripts` folder is not on your Windows `PATH`.)*
+http://127.0.0.1:8000/health
 
-### Terminal 2 — Start the React + Vite Frontend
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+### Terminal 2 — Start the Frontend
+
+Open another terminal in the project root:
 
 ```powershell
-cd "c:\Users\Dell\Intelligent Recommendation System for E-Learning Platforms"
 npm.cmd install
 npm.cmd run dev
 ```
 
-- Open the local URL printed by Vite (typically `http://localhost:5173`).
-- Local CORS automatically allows any `localhost` or `127.0.0.1` dev port (e.g. `5173`, `5174`, `4173`) while blocking untrusted external origins.
+Open the local URL displayed by Vite, typically:
 
-### Optional `.env` Override
+http://localhost:5173
 
-The frontend defaults to `http://127.0.0.1:8000` (which avoids Windows IPv6 fallback delay on `localhost:8000`). To point at a different backend URL, copy `.env.example` to `.env`:
+Keep both terminals running.
 
-```powershell
-Copy-Item .env.example .env
-```
+### Optional Environment Configuration
+
+The frontend connects to `http://127.0.0.1:8000` by default.
+
+To configure a different backend address, create a `.env` file using `.env.example`:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
----
+## How to Use
 
-## Internship Demo Walkthrough (~2–3 Minutes)
+1. Open the LearnLens AI website.
+2. Select Get Started.
+3. Choose your preferred career track.
+4. Select your existing technical skills.
+5. Choose a difficulty level and daily study time.
+6. Enter your display name.
+7. Generate personalized recommendations.
+8. Open View Match Breakdown to understand the ranking.
+9. Click Visit Official Course to access the learning platform.
+10. Save courses and follow your personalized learning roadmap.
 
-1. **Overview / Landing Page:** Show the dark-navy/violet hero, point out the **Sample Catalog** badge and **FastAPI Connected** indicator, and preview the live top-3 match stack pulled from `POST /recommend`.
-2. **Student Onboarding (`Get Started`):**
-   - Pick **Machine Learning Engineer**, select `Python` and `Statistics`, set **Intermediate**, and choose **60 min / day**.
-   - Click **Generate My Recommendations**.
-3. **Recommendation Dashboard & Explainability:**
-   - Show the KPI summary (`Top Match Score`, `High-Fit Courses`, `Core Skill Readiness`, `Weekly Study Budget`).
-   - Open **View Match Breakdown** on a top course to walk through the live `TF-IDF Cosine Similarity` (`cos=...`), `Difficulty Alignment`, and `Daily Study Pace Fit` bars plus the skill gaps closed.
-   - Briefly test a filter (e.g., `Free` or `Min Match` slider) to demonstrate instant client-side filtering.
-4. **Live Re-Ranking Contrast:**
-   - Click **Update Goals & Skills**, switch to **Cybersecurity Analyst** (`Beginner`, `30 min / day`, `Linux`), and submit — highlight how both the course rankings and estimated completion days recalculate live via FastAPI.
-5. **Learning Roadmap:** Open **Learning Roadmap** to show the 4 phased milestones paced to the learner's daily study budget.
-6. **Saved Courses:** Bookmark a course, open **Saved Courses**, and update its status from `Want to Start` → `In Progress` to show local persistence and remaining-days recalculation.
-7. *(Optional technical bonus)* Open `http://127.0.0.1:8000/docs` to show the typed OpenAPI/Swagger schema, or briefly stop the backend and click **Retry Connection** to show graceful error handling with no fabricated scores.
+## Testing and Validation
 
----
+The project has passed the following checks:
 
-## Verification & Test Commands
+| Test | Result |
+|---|---|
+| Backend automated tests | 18/18 passed |
+| ESLint | Passed |
+| TypeScript compilation | Passed |
+| Vite production build | Passed |
+| Course catalogue integration | Verified |
+| Personalized recommendations | Verified |
+| Official course link functionality | Manually checked |
+
+Run frontend checks from the project root:
 
 ```powershell
-# Frontend lint, TypeScript check, and production build
-cd "c:\Users\Dell\Intelligent Recommendation System for E-Learning Platforms"
 npm.cmd run lint
 npm.cmd run build
+```
 
-# Backend test suite (18 tests: ranking, factors, validation, CORS)
-cd "c:\Users\Dell\Intelligent Recommendation System for E-Learning Platforms\backend"
+Run backend tests:
+
+```powershell
+cd backend
 python -m pytest -v
 ```
+
+## Limitations and Future Enhancements
+
+- The initial curated catalogue contains 30 learning resources, primarily classified as Beginner or Intermediate.
+- Course metadata requires periodic manual updates.
+- User profiles and saved courses are stored locally in the browser.
+- Multi-user authentication and centralized database storage are not implemented.
+- Future versions may support larger course datasets, additional advanced-level courses, collaborative filtering, and real-time provider integrations.
+
+## Author
+
+**Vandita Awasthi**
+
+B.Tech — Computer Science and Engineering (Artificial Intelligence)
+
+Developed as an internship project demonstrating the practical integration of machine learning, recommendation systems, REST APIs, and modern full-stack web development.

@@ -134,7 +134,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                No signup required yet
+                No account required
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Zap className="h-4 w-4 text-violet-400" />
@@ -155,9 +155,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     Powered by POST /recommend
                   </div>
                 </div>
-                <Badge tone="amber" size="xs">
-                  Sample Data
-                </Badge>
+                <Badge tone="emerald" size="xs">
+  Course Recommendations
+</Badge>
               </div>
 
               {isLoading ? (

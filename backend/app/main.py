@@ -7,7 +7,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .catalog import load_sample_catalog
+from .catalog import load_course_catalog
 from .recommender import SCORING_WEIGHTS, CourseRecommender
 from .schemas import (
     CatalogResponse,
@@ -15,8 +15,7 @@ from .schemas import (
     RecommendResponse,
     RecommendResponseMeta,
 )
-
-catalog = load_sample_catalog()
+catalog = load_course_catalog()
 recommender = CourseRecommender(catalog)
 
 # Allow any local Vite/preview port on localhost or 127.0.0.1 (e.g., 5173, 5174, 4173)
@@ -34,7 +33,7 @@ app = FastAPI(
     description=(
         "FastAPI recommendation service powered by pandas and scikit-learn "
         "(TF-IDF + cosine similarity with difficulty and daily study-time ranking factors). "
-        "Uses a clearly labeled sample course catalog."
+        "Uses a curated catalog of genuine online courses."
     ),
 )
 
@@ -62,7 +61,7 @@ def health_check() -> dict[str, object]:
 
 @app.get("/courses", response_model=CatalogResponse)
 def get_courses() -> CatalogResponse:
-    """Return the reusable sample course catalog."""
+    """Return the curated course catalog."""
     return CatalogResponse(
         isSampleData=catalog.is_sample_data,
         datasetLabel=catalog.dataset_label,

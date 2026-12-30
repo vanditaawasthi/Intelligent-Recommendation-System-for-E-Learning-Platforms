@@ -31,18 +31,17 @@ export interface StudentProfile {
   onboardingCompleted: boolean;
   updatedAt: string;
 }
-
 export interface Course {
   id: string;
   title: string;
   provider: string;
-  instructor: string;
+  instructor: string | null;
   category: string;
   difficulty: DifficultyLevel;
   durationHours: number;
   weeklyHours: number;
-  rating: number;
-  learnersCount: string;
+  rating: number | null;
+  learnersCount: string | null;
   priceLabel: 'Free' | 'Free Audit' | 'Paid';
   skills: string[];
   prerequisites: string[];
@@ -52,7 +51,16 @@ export interface Course {
   roadmapStage: RoadmapStageKey;
   format: 'Project-Based' | 'Video + Labs' | 'Guided Specialization' | 'Interactive Track';
   accentColor: 'violet' | 'indigo' | 'cyan' | 'emerald' | 'fuchsia' | 'amber';
-  certificateIncluded: boolean;
+  certificateIncluded: boolean | null;
+
+  courseUrl?: string | null;
+  courseKind?: string | null;
+  durationBasis?: string | null;
+  weeklyHoursBasis?: string | null;
+  priceNote?: string | null;
+  certificateNote?: string | null;
+  sourceCheckedAt?: string | null;
+  primaryCareerGoal?: CareerGoalId | null;
 }
 
 export type RoadmapStageKey = 'foundation' | 'core' | 'applied' | 'capstone';

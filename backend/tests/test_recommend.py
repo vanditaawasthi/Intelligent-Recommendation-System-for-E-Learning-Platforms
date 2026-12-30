@@ -1,3 +1,4 @@
+
 """Tests for the LearnLens AI FastAPI TF-IDF recommendation backend."""
 
 from __future__ import annotations
@@ -10,23 +11,48 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_health_endpoint_reports_sample_catalog() -> None:
+def test_health_endpoint_reports_real_catalog() -> None:
     response = client.get("/health")
     assert response.status_code == 200
+
     body = response.json()
+
     assert body["status"] == "ok"
-    assert body["isSampleData"] is True
-    assert body["courseCount"] > 0
+    assert body["isSampleData"] is False
+    assert body["datasetLabel"] == "LearnLens AI Curated Course Catalog"
+    assert body["courseCount"] == 30
 
 
-def test_courses_endpoint_returns_labeled_sample_catalog() -> None:
+def test_courses_endpoint_returns_real_catalog() -> None:
     response = client.get("/courses")
     assert response.status_code == 200
+
     body = response.json()
-    assert body["isSampleData"] is True
-    assert "Sample" in body["datasetLabel"]
-    assert body["totalCourses"] == len(body["courses"])
-    assert body["totalCourses"] >= 10
+    courses = body["courses"]
+
+    assert body["isSampleData"] is False
+    assert body["datasetLabel"] == "LearnLens AI Curated Course Catalog"
+    assert body["totalCourses"] == len(courses) == 30
+
+    assert len({course["id"] for course in courses}) == 30
+
+    assert all(
+        course["courseUrl"].startswith("https://")
+        for course in courses
+    )
+
+    assert sum(c["priceLabel"] == "Free" for c in courses) == 18
+    assert sum(c["priceLabel"] == "Paid" for c in courses) == 12
+
+    for goal in [
+        "ml-engineer",
+        "data-scientist",
+        "fullstack-dev",
+        "cloud-devops",
+        "ai-product-builder",
+        "cybersecurity-analyst",
+    ]:
+        assert sum(c["primaryCareerGoal"] == goal for c in courses) == 5
 
 
 def test_recommend_for_ml_engineer_profile() -> None:
@@ -39,30 +65,48 @@ def test_recommend_for_ml_engineer_profile() -> None:
             "daily_study_minutes": 60,
         },
     )
+
     assert response.status_code == 200
+
     body = response.json()
-    assert body["meta"]["isSampleData"] is True
+
+    assert body["meta"]["isSampleData"] is False
     assert "TF-IDF" in body["meta"]["algorithm"]
 
     recs = body["recommendations"]
-    assert len(recs) == body["meta"]["totalCandidates"]
+
+    assert len(recs) == body["meta"]["totalCandidates"] == 30
+
     assert recs[0]["rank"] == 1
+
     assert all(
         recs[i]["matchScore"] >= recs[i + 1]["matchScore"]
         for i in range(len(recs) - 1)
     )
 
-    top_ids = [c["id"] for c in recs[:3]]
-    assert "crs-ml-core" in top_ids or "crs-pytorch-dl" in top_ids
+    assert any(
+        c["primaryCareerGoal"] == "ml-engineer"
+        for c in recs[:3]
+    )
+
+    assert all(
+        0 <= c["matchScore"] <= 100 for c in recs
+    )
 
     explanation = recs[0]["explanation"]
+
     assert 0.0 <= explanation["cosineSimilarity"] <= 1.0
-    assert any("TF-IDF cosine similarity" in reason for reason in explanation["reasons"])
+
+    assert any(
+        "TF-IDF cosine similarity" in reason
+        for reason in explanation["reasons"]
+    )
+
     assert explanation["estimatedDaysAtPace"] >= 1
 
 
 def test_recommend_for_fullstack_profile_differs_from_cybersecurity() -> None:
-    fullstack = client.post(
+    fullstack_response = client.post(
         "/recommend",
         json={
             "career_goal": "fullstack-dev",
@@ -70,9 +114,9 @@ def test_recommend_for_fullstack_profile_differs_from_cybersecurity() -> None:
             "difficulty": "Intermediate",
             "daily_study_minutes": 90,
         },
-    ).json()["recommendations"]
+    )
 
-    cyber = client.post(
+    cyber_response = client.post(
         "/recommend",
         json={
             "career_goal": "cybersecurity-analyst",
@@ -80,49 +124,66 @@ def test_recommend_for_fullstack_profile_differs_from_cybersecurity() -> None:
             "difficulty": "Beginner",
             "daily_study_minutes": 30,
         },
-    ).json()["recommendations"]
+    )
+
+    assert fullstack_response.status_code == 200
+    assert cyber_response.status_code == 200
+
+    fullstack = fullstack_response.json()["recommendations"]
+    cyber = cyber_response.json()["recommendations"]
 
     assert fullstack[0]["id"] != cyber[0]["id"]
-    assert fullstack[0]["id"] in {"crs-react-ts", "crs-node-api", "crs-ai-product"}
-    assert cyber[0]["id"] in {"crs-linux-net", "crs-sec-ops"}
+
+    assert "fullstack-dev" in fullstack[0]["targetGoals"]
+
+    assert "cybersecurity-analyst" in cyber[0]["targetGoals"]
 
 
 def test_difficulty_factor_influences_ranking_and_scores() -> None:
-    beginner = client.post(
-        "/recommend",
-        json={
-            "career_goal": "data-scientist",
-            "skills": ["Python"],
-            "difficulty": "Beginner",
-            "daily_study_minutes": 60,
-        },
-    ).json()["recommendations"]
+    results = {}
 
-    advanced = client.post(
-        "/recommend",
-        json={
-            "career_goal": "data-scientist",
-            "skills": ["Python"],
-            "difficulty": "Advanced",
-            "daily_study_minutes": 60,
-        },
-    ).json()["recommendations"]
+    for level in ["Beginner", "Intermediate", "Advanced"]:
+        response = client.post(
+            "/recommend",
+            json={
+                "career_goal": "data-scientist",
+                "skills": ["Python"],
+                "difficulty": level,
+                "daily_study_minutes": 60,
+            },
+        )
 
-    b_by_id = {c["id"]: c for c in beginner}
-    a_by_id = {c["id"]: c for c in advanced}
+        assert response.status_code == 200
+
+        results[level] = {
+            c["id"]: c
+            for c in response.json()["recommendations"]
+        }
+
+    def difficulty_score(level: str, course_id: str) -> int:
+        return results[level][course_id]["explanation"][
+            "scoreBreakdown"
+        ]["difficultyMatch"]
 
     assert (
-        b_by_id["crs-python-ds"]["explanation"]["scoreBreakdown"]["difficultyMatch"]
-        > a_by_id["crs-python-ds"]["explanation"]["scoreBreakdown"]["difficultyMatch"]
+        difficulty_score("Beginner", "real-cs50-python")
+        > difficulty_score("Intermediate", "real-cs50-python")
+        > difficulty_score("Advanced", "real-cs50-python")
     )
+
     assert (
-        a_by_id["crs-system-design"]["explanation"]["scoreBreakdown"]["difficultyMatch"]
-        > b_by_id["crs-system-design"]["explanation"]["scoreBreakdown"]["difficultyMatch"]
+        difficulty_score("Intermediate", "real-inria-sklearn")
+        > difficulty_score("Beginner", "real-inria-sklearn")
+    )
+
+    assert (
+        difficulty_score("Intermediate", "real-inria-sklearn")
+        > difficulty_score("Advanced", "real-inria-sklearn")
     )
 
 
 def test_study_time_factor_updates_pace_score_and_days() -> None:
-    short_pace = client.post(
+    short_response = client.post(
         "/recommend",
         json={
             "career_goal": "ml-engineer",
@@ -130,9 +191,9 @@ def test_study_time_factor_updates_pace_score_and_days() -> None:
             "difficulty": "Intermediate",
             "daily_study_minutes": 30,
         },
-    ).json()["recommendations"]
+    )
 
-    long_pace = client.post(
+    long_response = client.post(
         "/recommend",
         json={
             "career_goal": "ml-engineer",
@@ -140,15 +201,29 @@ def test_study_time_factor_updates_pace_score_and_days() -> None:
             "difficulty": "Intermediate",
             "daily_study_minutes": 120,
         },
-    ).json()["recommendations"]
+    )
 
-    s_course = next(c for c in short_pace if c["id"] == "crs-pytorch-dl")
-    l_course = next(c for c in long_pace if c["id"] == "crs-pytorch-dl")
+    assert short_response.status_code == 200
+    assert long_response.status_code == 200
+
+    short_pace = short_response.json()["recommendations"]
+    long_pace = long_response.json()["recommendations"]
+
+    s_course = next(
+        c for c in short_pace
+        if c["id"] == "real-fastai-practical-dl"
+    )
+
+    l_course = next(
+        c for c in long_pace
+        if c["id"] == "real-fastai-practical-dl"
+    )
 
     assert (
         l_course["explanation"]["scoreBreakdown"]["paceCompatibility"]
         > s_course["explanation"]["scoreBreakdown"]["paceCompatibility"]
     )
+
     assert (
         l_course["explanation"]["estimatedDaysAtPace"]
         < s_course["explanation"]["estimatedDaysAtPace"]
@@ -166,15 +241,20 @@ def test_cold_start_empty_skills_and_top_k_limit() -> None:
             "top_k": 3,
         },
     )
+
     assert response.status_code == 200
+
     body = response.json()
+
     assert len(body["recommendations"]) == 3
     assert body["meta"]["returnedCount"] == 3
     assert body["recommendations"][0]["explanation"]["cosineSimilarity"] > 0
 
 
 @pytest.mark.parametrize("bad_minutes", [5, 0, -30, 1000])
-def test_validation_rejects_invalid_study_minutes(bad_minutes: int) -> None:
+def test_validation_rejects_invalid_study_minutes(
+    bad_minutes: int,
+) -> None:
     response = client.post(
         "/recommend",
         json={
@@ -184,6 +264,7 @@ def test_validation_rejects_invalid_study_minutes(bad_minutes: int) -> None:
             "daily_study_minutes": bad_minutes,
         },
     )
+
     assert response.status_code == 422
 
 
@@ -197,6 +278,7 @@ def test_validation_rejects_unknown_career_goal() -> None:
             "daily_study_minutes": 60,
         },
     )
+
     assert response.status_code == 422
 
 
@@ -210,7 +292,9 @@ def test_validation_rejects_unknown_career_goal() -> None:
         "http://localhost:4173",
     ],
 )
-def test_cors_preflight_allows_local_vite_origins(origin: str) -> None:
+def test_cors_preflight_allows_local_vite_origins(
+    origin: str,
+) -> None:
     response = client.options(
         "/recommend",
         headers={
@@ -219,8 +303,12 @@ def test_cors_preflight_allows_local_vite_origins(origin: str) -> None:
             "Access-Control-Request-Headers": "content-type",
         },
     )
+
     assert response.status_code == 200
-    assert response.headers.get("access-control-allow-origin") == origin
+
+    assert response.headers.get(
+        "access-control-allow-origin"
+    ) == origin
 
 
 def test_cors_preflight_blocks_external_origin() -> None:
@@ -232,5 +320,7 @@ def test_cors_preflight_blocks_external_origin() -> None:
             "Access-Control-Request-Headers": "content-type",
         },
     )
+
     assert response.status_code == 400
+
     assert "access-control-allow-origin" not in response.headers

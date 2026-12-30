@@ -89,7 +89,7 @@ export const OnboardingPage: React.FC<OnboardingPageProps> = ({
 
   const handleSubmit = async () => {
     const finalProfile: StudentProfile = {
-      name: name.trim() || 'Alex Morgan',
+      name: name.trim() || 'Learner',
       careerGoal,
       skills,
       difficultyLevel,
@@ -438,7 +438,7 @@ export const OnboardingPage: React.FC<OnboardingPageProps> = ({
                 htmlFor="learner-name"
                 className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
               >
-                Display Name (Local Prototype Only)
+                Display Name (Stored Locally)
               </label>
               <input
                 id="learner-name"

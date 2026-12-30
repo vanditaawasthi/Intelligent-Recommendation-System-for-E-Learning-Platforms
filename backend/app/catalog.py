@@ -10,7 +10,7 @@ import pandas as pd
 
 from .schemas import Course
 
-DEFAULT_CATALOG_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_courses.json"
+DEFAULT_CATALOG_PATH = Path(__file__).resolve().parent.parent / "data" / "courses.json"
 
 GOAL_METADATA: dict[str, dict[str, object]] = {
     "ml-engineer": {
@@ -116,3 +116,32 @@ def load_sample_catalog(path: Path = DEFAULT_CATALOG_PATH) -> SampleCatalog:
         courses=courses,
         dataframe=df,
     )
+REAL_CATALOG_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "courses.json"
+)
+
+
+def load_course_catalog(
+    path: Path = REAL_CATALOG_PATH
+) -> SampleCatalog:
+
+    catalog = load_sample_catalog(path)
+
+    if catalog.is_sample_data:
+        raise ValueError("The real course catalog is marked as sample data.")
+
+    if not catalog.courses:
+        raise ValueError("The course catalog is empty.")
+
+    course_ids = [course.id for course in catalog.courses]
+
+    if len(course_ids) != len(set(course_ids)):
+        raise ValueError("Duplicate course IDs found.")
+
+    for course in catalog.courses:
+        if not course.courseUrl or not course.courseUrl.startswith("https://"):
+            raise ValueError(f"Missing valid course URL: {course.title}")
+
+    return catalog

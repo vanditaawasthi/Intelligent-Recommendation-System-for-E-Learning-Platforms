@@ -9,7 +9,7 @@ import {
 /**
  * UI selector metadata only.
  * The reusable sample course catalog now lives in a single source of truth:
- *   backend/data/sample_courses.json
+ *   backend/data/courses.json
  * and is served by the Python FastAPI backend (GET /courses & POST /recommend).
  */
 export const SAMPLE_DATASET_LABEL = 'Sample Prototype Catalog v1.0 (Mock Data)';
@@ -136,9 +136,9 @@ export const DAILY_STUDY_OPTIONS: {
 ];
 
 export const DEFAULT_SAMPLE_PROFILE: StudentProfile = {
-  name: 'Alex Morgan',
+  name: 'Learner',
   careerGoal: 'ml-engineer',
-  skills: ['Python', 'SQL', 'Statistics'],
+  skills: [],
   difficultyLevel: 'Intermediate',
   dailyStudyMinutes: 60,
   onboardingCompleted: false,
@@ -171,4 +171,4 @@ export const ROADMAP_STAGE_META: Record<
   },
 };
 
-export const INITIAL_SAVED_COURSE_IDS = ['crs-ml-core', 'crs-llm-rag'];
+export const INITIAL_SAVED_COURSE_IDS: string[] = [];

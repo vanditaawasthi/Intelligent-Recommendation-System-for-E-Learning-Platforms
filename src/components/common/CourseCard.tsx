@@ -113,11 +113,10 @@ export const CourseCard: React.FC<CourseCardProps> = ({
           return (
             <span
               key={skill}
-              className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium ${
-                isGap
+              className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium ${isGap
                   ? 'border-violet-400/35 bg-violet-500/15 text-violet-200'
                   : 'border-slate-700/70 bg-navy-900/70 text-slate-300'
-              }`}
+                }`}
               title={isGap ? 'Closes a gap for your selected career goal' : 'Course skill'}
             >
               {isGap ? `+ ${skill}` : skill}
@@ -155,8 +154,8 @@ export const CourseCard: React.FC<CourseCardProps> = ({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-800/80 pt-3.5 text-xs text-slate-400">
           <span className="inline-flex items-center gap-1">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-            <strong className="font-semibold text-slate-200">{course.rating.toFixed(1)}</strong>
-            <span className="text-slate-500">({course.learnersCount})</span>
+            <strong className="font-semibold text-slate-200">{course.rating?.toFixed(1) ?? 'Not rated'}</strong>
+            <span className="text-slate-500">{course.learnersCount ? `(${course.learnersCount})` : ''}</span>
           </span>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5 text-slate-400" />
@@ -172,7 +171,17 @@ export const CourseCard: React.FC<CourseCardProps> = ({
             {course.priceLabel}
           </span>
         </div>
-
+        {course.courseUrl && (
+          <a
+            href={course.courseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+          >
+            Visit Official Course
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
         <div className="mt-3.5 flex items-center gap-2">
           <button
             type="button"
@@ -186,11 +195,10 @@ export const CourseCard: React.FC<CourseCardProps> = ({
             onClick={() => onToggleSave(course.id)}
             aria-label={isSaved ? 'Remove from saved courses' : 'Save course'}
             aria-pressed={isSaved}
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-              isSaved
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${isSaved
                 ? 'border-violet-400/50 bg-violet-500/20 text-violet-200 hover:bg-violet-500/30'
                 : 'border-slate-700/80 bg-navy-900/70 text-slate-300 hover:border-violet-400/40 hover:text-white'
-            }`}
+              }`}
           >
             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-violet-300' : ''}`} />
           </button>
